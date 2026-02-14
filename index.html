@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Для Даши 💖</title>
+    <!-- Подключаем красивые шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #ffc0cb 0%, #ff9eb5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Падающие эмодзи */
+        .floating-emoji {
+            position: fixed;
+            top: -10vh;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: fall 8s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Основной экран */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            background-color: rgba(255, 250, 250, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2), 0 0 0 3px #fff inset, 0 0 30px rgba(255, 182, 193, 0.5);
+            padding: 35px 25px;
+            text-align: center;
+            transition: opacity 0.6s ease;
+            position: relative;
+            z-index: 10;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Контейнер для гифок Tenor */
+        .gif-container {
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2), 0 0 0 3px #fff, 0 0 20px rgba(255, 192, 203, 0.7);
+            transition: transform 0.3s ease;
+            pointer-events: none;
+        }
+
+        .gif-container.clickable {
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .gif-container:hover {
+            transform: scale(1.02);
+        }
+
+        .tenor-gif-embed {
+            width: 100% !important;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* Анимация для макана при нажатии */
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            50% { transform: translateX(10px) rotate(5deg); }
+            75% { transform: translateX(-5px) rotate(-2deg); }
+            100% { transform: translateX(0); }
+        }
+
+        .shake-animation {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        /* Кнопки и текст */
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #d43f6b;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #ffe4ec, 4px 4px 0 rgba(255, 105, 180, 0.2);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: #9f4d65;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .story-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            line-height: 2rem;
+            color: #4a2a33;
+            margin: 20px 0;
+            text-align: left;
+            padding: 0 10px;
+        }
+
+        .story-text p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #d43f6b;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .code-input-area {
+            margin: 30px 0;
+        }
+
+        .code-input-area input {
+            width: 85%;
+            padding: 18px 15px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            text-align: center;
+            border: 2px solid #ffb6c1;
+            border-radius: 40px;
+            background: white;
+            box-shadow: 0 5px 0 #b34e6b, 0 10px 25px rgba(255, 105, 180, 0.3);
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: #b13e5e;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .code-input-area input:focus {
+            border-color: #ff4d6d;
+            box-shadow: 0 5px 0 #b34e6b, 0 10px 30px rgba(255, 77, 109, 0.4);
+        }
+
+        .code-input-area button, .next-btn, .slider-answer-btn, .final-next-btn {
+            margin-top: 25px;
+            padding: 16px 45px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            box-shadow: 0 6px 0 #a1334b, 0 10px 25px rgba(255, 77, 109, 0.5);
+            letter-spacing: 1px;
+            transition: 0.1s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            pointer-events: auto;
+        }
+
+        .code-input-area button:active, .next-btn:active, .slider-answer-btn:active, .final-next-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 1px 0 #a1334b;
+        }
+
+        .error-message {
+            font-family: 'Cormorant Garamond', serif;
+            color: #b0003a;
+            font-size: 1.4rem;
+            margin-top: 20px;
+            font-style: italic;
+            min-height: 40px;
+        }
+
+        /* Страница конверта */
+        .envelope-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 550px;
+        }
+
+        .paper-texture {
+            background-color: #f9e6cf;
+            background-image: linear-gradient(45deg, #e8d5b5 2px, transparent 2px), linear-gradient(-45deg, #e8d5b5 2px, transparent 2px), radial-gradient(circle at 30% 50%, rgba(215, 185, 145, 0.1) 3px, transparent 3px), radial-gradient(circle at 70% 30%, rgba(200, 170, 130, 0.1) 5px, transparent 5px), linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 30px 30px, 30px 30px, 50px 50px, 80px 80px, 40px 40px, 40px 40px;
+            width: 100%;
+            height: 380px;
+            border-radius: 30px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2), inset 0 -8px 0 #d0b086, inset 0 0 0 2px #f5e2c9;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .envelope {
+            position: relative;
+            width: 240px;
+            height: 170px;
+            background: #d44c5e;
+            background: linear-gradient(145deg, #e47477, #c13b4a);
+            border-radius: 15px 15px 12px 12px;
+            box-shadow: 0 18px 0 #862b34, 0 25px 30px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.5);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: -45px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 120px solid transparent;
+            border-right: 120px solid transparent;
+            border-bottom: 65px solid #e47477;
+            border-radius: 15px 15px 0 0;
+            z-index: 5;
+            filter: drop-shadow(0 -3px 3px rgba(0,0,0,0.1));
+        }
+
+        .envelope.open {
+            transform: rotateX(150deg) translateY(-45px);
+            transform-origin: top;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .heart-clip {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3.5rem;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+            z-index: 15;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: translateX(-50%) scale(1); }
+            14% { transform: translateX(-50%) scale(1.1); }
+            28% { transform: translateX(-50%) scale(1); }
+            42% { transform: translateX(-50%) scale(1.1); }
+            70% { transform: translateX(-50%) scale(1); }
+        }
+
+        .open-btn {
+            background: #ffb3c6;
+            color: #a1324b;
+            border: 3px solid white;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            font-weight: 400;
+            padding: 15px 50px;
+            border-radius: 60px;
+            box-shadow: 0 10px 0 #c17a8a, 0 15px 30px rgba(255, 105, 180, 0.4);
+            cursor: pointer;
+            transition: 0.1s ease;
+            margin-top: 20px;
+            letter-spacing: 1px;
+            pointer-events: auto;
+        }
+
+        .open-btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #c17a8a;
+        }
+
+        /* Страница письма */
+        .letter-content {
+            background: #fffaf2;
+            padding: 35px 25px;
+            border-radius: 40px;
+            box-shadow: 0 18px 0 #facbd2, 0 25px 40px rgba(0,0,0,0.2);
+            border: 3px solid white;
+            position: relative;
+        }
+
+        .letter-content h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.4rem;
+            color: #c44b6b;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .letter-content p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            line-height: 2.2rem;
+            color: #332;
+            margin: 25px 0;
+            font-style: italic;
+        }
+
+        /* Страница вопроса */
+        .question-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #d42d6a;
+            margin-bottom: 40px;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .buttons-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .btn-yes {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            font-weight: 400;
+            padding: 20px 50px;
+            border-radius: 70px;
+            box-shadow: 0 12px 0 #a1334b, 0 15px 30px rgba(255, 77, 109, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 170px;
+            letter-spacing: 2px;
+            pointer-events: auto;
+        }
+
+        .btn-no {
+            background: #a8a8a8;
+            color: white;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 500;
+            padding: 20px 50px;
+            border-radius: 70px;
+            box-shadow: 0 12px 0 #6d6d6d, 0 15px 30px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 170px;
+            text-transform: lowercase;
+            pointer-events: auto;
+        }
+
+        .plea-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #c01e4f;
+            margin-top: 40px;
+            min-height: 80px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* Страница ползунка */
+        .slider-page, .final-page, .gift-page, .secret-page, .will-page, .robot-page {
+            background: #ffe4e9;
+        }
+
+        .slider-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.4rem;
+            color: #d42d6a;
+            margin-bottom: 20px;
+        }
+
+        .slider-container {
+            width: 100%;
+            margin: 40px 0;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 15px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #ffb6c1, #ff4d6d);
+            outline: none;
+            margin: 20px 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.5), 0 0 0 3px #ff4d6d;
+            cursor: pointer;
+        }
+
+        .slider-value {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #ff4d6d;
+            margin: 20px 0;
+            text-shadow: 2px 2px 0 #ffe4ec;
+        }
+
+        .click-counter {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            color: #9f4d65;
+            margin: 10px 0;
+        }
+
+        .big-hearts {
+            font-size: 6rem;
+            filter: drop-shadow(0 10px 15px #ff9eb5);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        
+        /* Кнопка перехода после правильного ответа */
+        .success-next-btn {
+            margin-top: 20px;
+            padding: 16px 45px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            box-shadow: 0 6px 0 #2d6a4f;
+            letter-spacing: 1px;
+            transition: 0.1s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            pointer-events: auto;
+            display: inline-block;
+        }
+        
+        .success-next-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 1px 0 #2d6a4f;
+        }
+        
+        .success-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #4CAF50;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Падающие эмодзи -->
+<div id="emojisContainer"></div>
+
+<!-- СТРАНИЦА 1: Ввод кода -->
+<div id="page1" class="screen active">
+    <div>
+        <h1 class="greeting">💖 Привет, Дашенька! 💖</h1>
+        <div class="subtitle">для самой особенной девочки</div>
+        
+        <!-- Гифка Finn Wolfhard Wow -->
+        <div class="gif-container">
+            <div class="tenor-gif-embed" data-postid="26219916" data-share-method="host" data-aspect-ratio="1.3913" data-width="100%">
+                <a href="https://tenor.com/view/finn-wolfhard-wow-gif-26219916">Finn Wolfhard Wow GIF</a> from <a href="https://tenor.com/search/finn+wolfhard-gifs">Finn Wolfhard GIFs</a>
+            </div>
+        </div>
+        
+        <p class="subtitle">Введи секретный код:</p>
+        <div class="code-input-area">
+            <input type="text" id="codeInput" placeholder="ДД.ММ.ГГГГ" maxlength="10" inputmode="numeric">
+            <button id="submitCode">✨ Открыть ✨</button>
+        </div>
+        <div id="errorMsg" class="error-message"></div>
+    </div>
+</div>
+
+<!-- СТРАНИЦА 2: Конверт -->
+<div id="page2" class="screen">
+    <div class="envelope-container">
+        <h2 style="font-family: 'Great Vibes', cursive; color:#ac3b57; font-size: 2.4rem; margin-bottom: 20px;">💞 Письмо для тебя 💞</h2>
+        <div class="paper-texture">
+            <div id="envelope" class="envelope">
+                <span class="heart-clip">❤️</span>
+            </div>
+        </div>
+        <button id="openEnvelopeBtn" class="open-btn">✉️ Открыть</button>
+    </div>
+</div>
+
+<!-- СТРАНИЦА 3: Поздравление внутри конверта -->
+<div id="page3" class="screen">
+    <div class="letter-content">
+        <!-- Гифка Bettynka -->
+        <div class="gif-container">
+            <div class="tenor-gif-embed" data-postid="1111502884857437465" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                <a href="https://tenor.com/view/bettynka-bubblleeguum-hoffmanita-gif-1111502884857437465">Bettynka Bubblleeguum GIF</a> from <a href="https://tenor.com/search/bettynka-gifs">Bettynka GIFs</a>
+            </div>
+        </div>
+        
+        <h2>Моей любимой Даше</h2>
+        <p>
+            Привет, моя дорогая, любимая Дашенька!<br><br>
+            Поздравляю тебя с Днём святого Валентина!<br>
+            Спасибо, что ты есть в моей жизни. <br>
+            Ты — самое лучшее, что со мной случилось. 💕
+        </p>
+        <button id="toQuestionBtn" class="next-btn">Дальше →</button>
+    </div>
+</div>
+
+<!-- СТРАНИЦА 4: Вопрос "Ты любишь меня?" -->
+<div id="page4" class="screen">
+    <div class="question-block">
+        <!-- Гифка Millie Bobby Brown с кружкой -->
+        <div class="gif-container">
+            <div class="tenor-gif-embed" data-postid="17234148591884972460" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                <a href="https://tenor.com/view/67-millie-bobby-brown-six-seven-gif-17234148591884972460">67 Millie GIF</a> from <a href="https://tenor.com/search/67-gifs">67 GIFs</a>
+            </div>
+        </div>
+        
+        <div class="question-title">Дашенька, ты любишь меня?</div>
+        <div class="buttons-row">
+            <button id="yesBtn" class="btn-yes">ДА ❤️</button>
+            <button id="noBtn" class="btn-no">нет</button>
+        </div>
+        <div id="pleaMessage" class="plea-text"></div>
+    </div>
+</div>
+
+<!-- СТРАНИЦА 5: Ползунок -->
+<div id="page5" class="screen slider-page">
+    <div>
+        <div class="big-hearts">❤️</div>
+        <h1 style="font-family: 'Great Vibes', cursive; font-size: 2.5rem;">Последний вопрос!</h1>
+        
+        <!-- Гифка Дастина (по умолчанию "Arriving") -->
+        <div id="dustinGifContainer" class="gif-container">
+            <div id="dustinGif" class="tenor-gif-embed" data-postid="6080612046596417299" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                <a href="https://tenor.com/view/arriving-dustin-henderson-stranger-things-showing-up-netflix-gif-6080612046596417299">Arriving Dustin Henderson GIF</a> from <a href="https://tenor.com/search/arriving-gifs">Arriving GIFs</a>
+            </div>
+        </div>
+        
+        <div class="slider-title">На сколько я тебя люблю?</div>
+        <div class="slider-container">
+            <input type="range" min="1" max="100" value="50" class="slider" id="loveSlider">
+            <div class="slider-value" id="sliderValue">50%</div>
+        </div>
+        <button id="checkAnswerBtn" class="slider-answer-btn">Проверить</button>
+        <div id="sliderResult" class="subtitle"></div>
+        <div id="successSection" style="display: none;">
+            <div class="success-message">✨ Правильно! ✨</div>
+            <button id="goToGiftPage" class="success-next-btn">Дальше →</button>
+        </div>
+    </div>
+</div>
+
+<!-- СТРАНИЦА 6: Секрет коробки -->
+<div id="page6" class="screen gift-page">
+    <div>
+        <div class="big-hearts">🎁</div>
+        <h1 style="font-family: 'Great Vibes', cursive; font-size: 2.5rem;">Сюрприз!</h1>
+        <div class="story-text">
+            <p>Помнишь коробку, в которой был QR-код на этот сайт? Там внутри лежит <span class="highlight">"какая-то безделушка"</span>... 😊</p>
+            <p>А ещё я там случайно оставил ручку. Она не моя любимая (любимая всегда со мной), но пусть безделушке компанию составляет!</p>
+        </div>
+        <button id="toMakanPage" class="next-btn">Дальше →</button>
+    </div>
+</div>
+
+<!-- СТРАНИЦА 7: Макан (кликать 14 раз) -->
+<div id="page7" class="screen secret-page">
+    <div>
+        <h1 style="font-family: 'Great Vibes', cursive; font-size: 2.5rem;">Ой, секретик!</h1>
+        <div id="makanGifContainer" class="gif-container clickable">
+            <div id="makanGif" class="tenor-gif-embed" data-postid="9610024525096372635" data-share-method="host" data-aspect-ratio="1.04184" data-width="100%">
+                <a href="https://tenor.com/view/%D0%BC%D0%B0%D0%BA%D0%B0%D0%BD-gif-9610024525096372635">макан GIF</a> from <a href="https://tenor.com/search/%D0%BC%D0%B0%D0%BA%D0%B0%D0%BD-gifs">макан GIFs</a>
+            </div>
+        </div>
+        <div class="story-text">
+            <p>Нажми на Макана 14 раз, и он откроет следующий секрет! 👆</p>
+        </div>
+        <div id="clickCounter" class="click-counter">Нажато: 0/14</div>
+        <div id="makanMessage" class="subtitle"></div>
+    </div>
+</div>
+
+<!-- СТРАНИЦА 8: Поздравление с разблокировкой -->
+<div id="page8" class="screen will-page">
+    <div>
+        <div class="big-hearts">🎉</div>
+        <h1 style="font-family: 'Great Vibes', cursive; font-size: 2.5rem;">Умничка!</h1>
+        <div class="gif-container">
+            <div class="tenor-gif-embed" data-postid="26778300" data-share-method="host" data-aspect-ratio="1.01266" data-width="100%">
+                <a href="https://tenor.com/view/bjokas-will-byers-gif-26778300">Bjokas Will Byers GIF</a> from <a href="https://tenor.com/search/bjokas-gifs">Bjokas GIFs</a>
+            </div>
+        </div>
+        <div class="story-text">
+            <p>Ты справилась! 🎈</p>
+        </div>
+        <button id="toWillPage" class="next-btn">Дальше →</button>
+    </div>
+</div>
+
+<!-- СТРАНИЦА 9: История про робота -->
+<div id="page9" class="screen robot-page">
+    <div>
+        <div class="big-hearts">🤖</div>
+        <h1 style="font-family: 'Great Vibes', cursive; font-size: 2.5rem;">Мой талисман</h1>
+        <div class="gif-container">
+            <div class="tenor-gif-embed" data-postid="12162667319892810437" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                <a href="https://tenor.com/view/will-byers-stranger-things-gif-12162667319892810437">Will Byers Stranger Things GIF</a> from <a href="https://tenor.com/search/will+byers-gifs">Will Byers GIFs</a>
+            </div>
+        </div>
+        <div class="story-text">
+            <p>Я очень старался над подарком с лилиями (и над сайтом тоже, честно-честно!). Но это ещё не всё...</p>
+            <p>Помнишь, я говорил про робота? Так вот — это не просто робот. Это моя тотемная штучка! Он прошёл со мной через очень важные этапы в моей жизни и всегда приносил удачу. Я дорожу им как своей жизнью.</p>
+            <p><span class="highlight">И с сегодняшнего дня я доверяю его тебе.</span></p>
+            <p>Сверху у него есть кнопочка для записи звука — он будет мило повторять за тобой всё, что ты скажешь. Надеюсь, вы подружитесь! 💕</p>
+        </div>
+        <p style="font-family: 'Great Vibes', cursive; font-size: 2rem; margin-top: 20px;">Конец 💖</p>
+    </div>
+</div>
+
+<!-- Один скрипт Tenor для всех гифок -->
+<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+<script>
+    // Конфигурация
+    const SECRET_CODE = "26012010";
+
+    // Элементы страниц
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const page3 = document.getElementById('page3');
+    const page4 = document.getElementById('page4');
+    const page5 = document.getElementById('page5');
+    const page6 = document.getElementById('page6');
+    const page7 = document.getElementById('page7');
+    const page8 = document.getElementById('page8');
+    const page9 = document.getElementById('page9');
+
+    // Элементы управления
+    const submitBtn = document.getElementById('submitCode');
+    const codeInput = document.getElementById('codeInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const openBtn = document.getElementById('openEnvelopeBtn');
+    const envelope = document.getElementById('envelope');
+    const toQuestionBtn = document.getElementById('toQuestionBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const pleaText = document.getElementById('pleaMessage');
+    const loveSlider = document.getElementById('loveSlider');
+    const sliderValue = document.getElementById('sliderValue');
+    const checkAnswerBtn = document.getElementById('checkAnswerBtn');
+    const sliderResult = document.getElementById('sliderResult');
+    const successSection = document.getElementById('successSection');
+    const goToGiftPage = document.getElementById('goToGiftPage');
+    const toMakanPage = document.getElementById('toMakanPage');
+    const makanContainer = document.getElementById('makanGifContainer');
+    const clickCounter = document.getElementById('clickCounter');
+    const makanMessage = document.getElementById('makanMessage');
+    const toWillPage = document.getElementById('toWillPage');
+
+    // Падающие эмодзи
+    function createFloatingEmojis() {
+        const container = document.getElementById('emojisContainer');
+        const emojis = ['💖', '💗', '💓', '💞', '💕', '🌸', '🌺', '✨', '🎀', '💘', '🌹', '🥰'];
+        for (let i = 0; i < 30; i++) {
+            let emoji = document.createElement('div');
+            emoji.className = 'floating-emoji';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            emoji.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+            emoji.style.opacity = Math.random() * 0.5 + 0.3;
+            container.appendChild(emoji);
+        }
+    }
+    createFloatingEmojis();
+
+    // Переключение страниц
+    function showPage(page) {
+        [page1, page2, page3, page4, page5, page6, page7, page8, page9].forEach(p => p.classList.remove('active'));
+        page.classList.add('active');
+        
+        // Обновляем гифки Tenor
+        setTimeout(() => {
+            if (window.tenor) {
+                tenor.refresh();
+            }
+        }, 100);
+    }
+
+    // 1. Ввод кода
+    submitBtn.addEventListener('click', () => {
+        let enteredCode = codeInput.value.trim().replace(/\./g, '');
+        if (enteredCode === SECRET_CODE) {
+            errorMsg.textContent = '';
+            showPage(page2);
+        } else {
+            errorMsg.textContent = '❌ Упс, попробуй ещё раз';
+        }
+    });
+
+    codeInput.addEventListener('input', (e) => {
+        let val = e.target.value.replace(/[^\d]/g, '');
+        if (val.length > 8) val = val.slice(0,8);
+        let formatted = '';
+        for (let i = 0; i < val.length; i++) {
+            if (i === 2 || i === 4) formatted += '.';
+            formatted += val[i];
+        }
+        e.target.value = formatted;
+    });
+
+    codeInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') submitBtn.click();
+    });
+
+    // 2. Открытие конверта
+    openBtn.addEventListener('click', () => {
+        envelope.classList.add('open');
+        setTimeout(() => {
+            showPage(page3);
+            envelope.classList.remove('open');
+        }, 600);
+    });
+
+    // 3. Переход к вопросу
+    toQuestionBtn.addEventListener('click', () => showPage(page4));
+
+    // 4. Логика кнопок Да/Нет
+    let yesSize = 1;
+    yesBtn.addEventListener('click', () => showPage(page5));
+
+    noBtn.addEventListener('click', () => {
+        yesSize += 0.4;
+        yesBtn.style.transform = `scale(${yesSize})`;
+        noBtn.style.transform = `scale(${Math.max(0.5, 1.2 - (yesSize-1)*0.3)})`;
+        const messages = ['😢 Ну пожалуйста, нажми ДА...', '💔 Почему нет?', '🥺 Дашенька, ну пожалуйста!', '❤️ Я тебя очень люблю!'];
+        pleaText.textContent = messages[Math.floor(Math.random() * messages.length)];
+        if (yesSize > 3) {
+            noBtn.style.opacity = '0.1';
+            noBtn.style.pointerEvents = 'none';
+            pleaText.textContent = '💘 Всё, я победил! Жми ДА! ❤️';
+        }
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+        yesSize += 0.2;
+        yesBtn.style.transform = `scale(${yesSize})`;
+    });
+
+    // 5. Ползунок - ИСПРАВЛЕННАЯ ВЕРСИЯ
+    loveSlider.addEventListener('input', () => sliderValue.textContent = loveSlider.value + '%');
+    
+    checkAnswerBtn.addEventListener('click', () => {
+        if (parseInt(loveSlider.value) === 100) {
+            // Получаем контейнер для гифки
+            const dustinContainer = document.getElementById('dustinGifContainer');
+            
+            // Вставляем новую гифку с правильным postid
+            dustinContainer.innerHTML = `
+                <div class="tenor-gif-embed" data-postid="17628433398923952046" data-share-method="host" data-aspect-ratio="1.01667" data-width="100%">
+                    <a href="https://tenor.com/view/dustin-dustin-henderson-dustybun-dusty-bun-stranger-things-gif-17628433398923952046">Dustin Dustin Henderson GIF</a> from <a href="https://tenor.com/search/dustin-gifs">Dustin GIFs</a>
+                </div>
+            `;
+            
+            // Перезагружаем скрипт Tenor, чтобы новая гифка отобразилась
+            const tenorScript = document.querySelector('script[src="https://tenor.com/embed.js"]');
+            if (tenorScript) {
+                // Удаляем старый скрипт
+                tenorScript.remove();
+                // Создаем новый и добавляем в конец body
+                const newScript = document.createElement('script');
+                newScript.type = 'text/javascript';
+                newScript.async = true;
+                newScript.src = 'https://tenor.com/embed.js';
+                document.body.appendChild(newScript);
+            } else {
+                // Если скрипта нет, просто создаем новый
+                const newScript = document.createElement('script');
+                newScript.type = 'text/javascript';
+                newScript.async = true;
+                newScript.src = 'https://tenor.com/embed.js';
+                document.body.appendChild(newScript);
+            }
+            
+            // Прячем кнопку проверки и показываем сообщение с кнопкой перехода
+            checkAnswerBtn.style.display = 'none';
+            sliderResult.style.display = 'none';
+            successSection.style.display = 'block';
+        } else {
+            sliderResult.textContent = '💔 Попробуй ещё раз, я люблю тебя на 100%!';
+        }
+    });
+    
+    // Переход по кнопке после правильного ответа
+    goToGiftPage.addEventListener('click', () => showPage(page6));
+
+    // 6. Переход к Макану
+    toMakanPage.addEventListener('click', () => showPage(page7));
+
+    // 7. Логика кликов на Макана
+    let clickCount = 0;
+    makanContainer.addEventListener('click', () => {
+        clickCount++;
+        clickCounter.textContent = `Нажато: ${clickCount}/14`;
+        
+        // Добавляем анимацию тряски
+        makanContainer.classList.add('shake-animation');
+        setTimeout(() => makanContainer.classList.remove('shake-animation'), 300);
+        
+        if (clickCount >= 14) {
+            makanMessage.textContent = '🎉 Ура! Секрет открыт!';
+            setTimeout(() => showPage(page8), 500);
+        } else if (clickCount === 7) {
+            makanMessage.textContent = '🥺 Ещё чуть-чуть...';
+        } else if (clickCount === 10) {
+            makanMessage.textContent = '💪 Почти!';
+        }
+    });
+
+    // 8. Переход к финальной истории
+    toWillPage.addEventListener('click', () => showPage(page9));
+</script>
+</body>
+</html>
