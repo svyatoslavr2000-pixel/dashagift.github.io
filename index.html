@@ -403,7 +403,7 @@
         }
 
         /* Страница ползунка */
-        .slider-page, .final-page, .gift-page, .secret-page, .will-page, .robot-page {
+        .slider-page, .final-page, .gift-page, .secret-page, .will-page {
             background: #ffe4e9;
         }
 
@@ -636,7 +636,7 @@
     </div>
 </div>
 
-<!-- СТРАНИЦА 8: Поздравление с разблокировкой -->
+<!-- СТРАНИЦА 8: Поздравление с разблокировкой (финал) -->
 <div id="page8" class="screen will-page">
     <div>
         <div class="big-hearts">🎉</div>
@@ -649,27 +649,7 @@
         <div class="story-text">
             <p>Ты справилась! 🎈</p>
         </div>
-        <button id="toWillPage" class="next-btn">Дальше →</button>
-    </div>
-</div>
-
-<!-- СТРАНИЦА 9: История про робота -->
-<div id="page9" class="screen robot-page">
-    <div>
-        <div class="big-hearts">🤖</div>
-        <h1 style="font-family: 'Great Vibes', cursive; font-size: 2.5rem;">Мой талисман</h1>
-        <div class="gif-container">
-            <div class="tenor-gif-embed" data-postid="12162667319892810437" data-share-method="host" data-aspect-ratio="1" data-width="100%">
-                <a href="https://tenor.com/view/will-byers-stranger-things-gif-12162667319892810437">Will Byers Stranger Things GIF</a> from <a href="https://tenor.com/search/will+byers-gifs">Will Byers GIFs</a>
-            </div>
-        </div>
-        <div class="story-text">
-            <p>Я очень старался над подарком с лилиями (и над сайтом тоже, честно-честно!). Но это ещё не всё...</p>
-            <p>Помнишь, я говорил про робота? Так вот — это не просто робот. Это моя тотемная штучка! Он прошёл со мной через очень важные этапы в моей жизни и всегда приносил удачу. Я дорожу им как своей жизнью.</p>
-            <p><span class="highlight">И с сегодняшнего дня я доверяю его тебе.</span></p>
-            <p>Сверху у него есть кнопочка для записи звука — он будет мило повторять за тобой всё, что ты скажешь. Надеюсь, вы подружитесь! 💕</p>
-        </div>
-        <p style="font-family: 'Great Vibes', cursive; font-size: 2rem; margin-top: 20px;">Конец 💖</p>
+        <p style="font-family: 'Great Vibes', cursive; font-size: 2rem; margin-top: 30px;">Конец 💖</p>
     </div>
 </div>
 
@@ -689,7 +669,6 @@
     const page6 = document.getElementById('page6');
     const page7 = document.getElementById('page7');
     const page8 = document.getElementById('page8');
-    const page9 = document.getElementById('page9');
 
     // Элементы управления
     const submitBtn = document.getElementById('submitCode');
@@ -711,7 +690,6 @@
     const makanContainer = document.getElementById('makanGifContainer');
     const clickCounter = document.getElementById('clickCounter');
     const makanMessage = document.getElementById('makanMessage');
-    const toWillPage = document.getElementById('toWillPage');
 
     // Падающие эмодзи
     function createFloatingEmojis() {
@@ -732,7 +710,7 @@
 
     // Переключение страниц
     function showPage(page) {
-        [page1, page2, page3, page4, page5, page6, page7, page8, page9].forEach(p => p.classList.remove('active'));
+        [page1, page2, page3, page4, page5, page6, page7, page8].forEach(p => p.classList.remove('active'));
         page.classList.add('active');
         
         // Обновляем гифки Tenor
@@ -872,9 +850,6 @@
             makanMessage.textContent = '💪 Почти!';
         }
     });
-
-    // 8. Переход к финальной истории
-    toWillPage.addEventListener('click', () => showPage(page9));
 </script>
 </body>
 </html>
